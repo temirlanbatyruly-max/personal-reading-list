@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bookshelf Dashboard</title>
+    <style>
+        :root {
+            --bg-main: #f3f0eb;
+            --bg-sidebar: #f9f7f4;
+            --accent: #bc6c25;
+            --text-dark: #283618;
+            --text-muted: #8a817c;
+            --white: #ffffff;
+            --sidebar-width: 260px;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-dark);
+        }
+
+        .app-container {
+            display: grid;
+            grid-template-columns: var(--sidebar-width) 1fr;
+            min-height: 100vh;
+        }
+         .sidebar {
+            background-color: var(--bg-sidebar);
+            padding: 40px 30px;
+            display: flex;
+            flex-direction: column; 
+            border-right: 1px solid #e0e0e0;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 50px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-menu {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .nav-item {
+            padding: 12px 0;
+            color: var(--text-muted);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            transition: 0.2s;
+        }
+
+        .nav-item.active {
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        .reading-goal {
+            margin-top: auto; 
+            background: #e9e5df;
+            padding: 20px;
+            border-radius: 12px;
+        }
+
+        
+        .main-content {
+            padding: 40px 60px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 40px;
+        }
+
+        .search-bar {
+            background: var(--white);
+            border-radius: 10px;
+            padding: 8px 20px;
+            width: 300px;
+            border: 1px solid #ddd;
+        }
+
+        .section-title {
+            font-size: 32px;
+            margin-bottom: 30px;
+        }
+
+       
+        .books-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 25px;
+        }
+
+        
+        .book-card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 20px;
+            display: flex; /* Картинка слева, текст справа */
+            gap: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .book-cover {
+            width: 100px;
+            height: 140px;
+            background: #ddd;
+            border-radius: 8px;
+            object-fit: cover;
+            box-shadow: 4px 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .book-info {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            flex-grow: 1;
+        }
+
+        .book-title { font-weight: bold; font-size: 18px; margin: 0; }
+        .book-author { color: var(--text-muted); font-size: 14px; }
+
+        
+        .progress-container {
+            margin-top: 10px;
+        }
+
+        .progress-text {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            margin-bottom: 5px;
+        }
+
+        .bar-bg {
+            height: 6px;
+            background: #eee;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .bar-fill {
+            height: 100%;
+            background: var(--accent);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="logo">📚 Bookshelf</div>
+            
+            <ul class="nav-menu">
+                <li class="nav-item">All Books <span>45</span></li>
+                <li class="nav-item active">Currently Reading <span>5</span></li>
+                <li class="nav-item">Want to Read <span>15</span></li>
+                <li class="nav-item">Read <span>20</span></li>
+                <li class="nav-item">Favorites <span>5</span></li>
+            </ul>
+
+            <div class="reading-goal">
+                <p style="font-size: 12px; margin: 0;">READING GOAL</p>
+                <p style="font-size: 20px; font-weight: bold; margin: 5px 0;">15 / 24 books</p>
+                <div class="bar-bg"><div class="bar-fill" style="width: 63%"></div></div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <div class="header">
+                <input type="text" class="search-bar" placeholder="Search books...">
+            </div>
+
+            <h1 class="section-title">Currently Reading <span style="font-size: 18px; color: grey;">5 books</span></h1>
+
+            <div class="books-grid">
+                <div class="book-card">
+                    <div class="book-cover" style="background-color: #000; color: white; display: flex; align-items: center; text-align: center; font-size: 10px;">Project Hail Mary</div>
+                    <div class="book-info">
+                        <div>
+                            <p class="book-title">Project Hail Mary</p>
+                            <p class="book-author">Andy Weir</p>
+                        </div>
+                        <div class="progress-container">
+                            <div class="progress-text"><span>Progress</span> <span>65%</span></div>
+                            <div class="bar-bg"><div class="bar-fill" style="width: 65%"></div></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="book-card">
+                    <div class="book-cover" style="background-color: #f1f1f1; color: black; display: flex; align-items: center; text-align: center; font-size: 10px;">Educated</div>
+                    <div class="book-info">
+                        <div>
+                            <p class="book-title">Educated</p>
+                            <p class="book-author">Tara Westover</p>
+                        </div>
+                        <div class="progress-container">
+                            <div class="progress-text"><span>Progress</span> <span>30%</span></div>
+                            <div class="bar-bg"><div class="bar-fill" style="width: 30%"></div></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="book-card">
+                    <div class="book-cover" style="background-color: #333; color: white; display: flex; align-items: center; text-align: center; font-size: 10px;">Deep Work</div>
+                    <div class="book-info">
+                        <div>
+                            <p class="book-title">Deep Work</p>
+                            <p class="book-author">Cal Newport</p>
+                        </div>
+                        <div class="progress-container">
+                            <div class="progress-text"><span>Progress</span> <span>15%</span></div>
+                            <div class="bar-bg"><div class="bar-fill" style="width: 15%"></div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+</body>
+</html>
